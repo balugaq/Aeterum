@@ -1,12 +1,12 @@
 package me.figgnus.aeterum.items.utils;
 
 import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItemStack;
+import me.figgnus.aeterum.utils.CompatUtils;
 import org.bukkit.*;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
-import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.PotionMeta;
@@ -38,7 +38,7 @@ public class ItemUtils  {
             PotionMeta meta = (PotionMeta) item.getItemMeta();
             assert meta != null;
             meta.setColor(color);
-            meta.addItemFlags(ItemFlag.HIDE_POTION_EFFECTS);
+            meta.addItemFlags(CompatUtils.HIDE_POTION_EFFECTS);
             item.setItemMeta(meta);
         }else{
             ItemMeta meta = item.getItemMeta();

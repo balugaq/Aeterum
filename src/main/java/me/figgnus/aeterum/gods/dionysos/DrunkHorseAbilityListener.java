@@ -3,10 +3,10 @@ package me.figgnus.aeterum.gods.dionysos;
 import com.dre.brewery.BPlayer;
 import me.figgnus.aeterum.Aeterum;
 import me.figgnus.aeterum.gods.GodsUtils;
+import me.figgnus.aeterum.utils.CompatUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
-import org.bukkit.Particle;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Horse;
 import org.bukkit.entity.LivingEntity;
@@ -89,7 +89,7 @@ public class DrunkHorseAbilityListener implements Listener {
 
                             // Spawn particle effects at the location of the damaged entity
                             Location loc = entity.getLocation();
-                            entity.getWorld().spawnParticle(Particle.SPELL_WITCH, loc, 10, 0.5, 0.5, 0.5, 0.01);
+                            entity.getWorld().spawnParticle(CompatUtils.WITCH, loc, 10, 0.5, 0.5, 0.5, 0.01);
                         }
                     }
                 }

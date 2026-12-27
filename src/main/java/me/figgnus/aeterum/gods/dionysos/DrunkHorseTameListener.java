@@ -7,9 +7,9 @@ import io.github.thebusybiscuit.slimefun4.api.recipes.RecipeType;
 import me.figgnus.aeterum.Aeterum;
 import me.figgnus.aeterum.gods.GodsUtils;
 import me.figgnus.aeterum.items.utils.ItemUtils;
+import me.figgnus.aeterum.utils.CompatUtils;
 import org.bukkit.ChatColor;
 import org.bukkit.GameMode;
-import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Horse;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -74,8 +74,8 @@ public class DrunkHorseTameListener extends SlimefunItem implements Listener {
                 horse.setOwner(player);
 
                 // Set horse stats
-                horse.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED).setBaseValue(speed); // Fast speed
-                horse.getAttribute(Attribute.HORSE_JUMP_STRENGTH).setBaseValue(jump); // High jump
+                CompatUtils.setBaseValue(horse, CompatUtils.MOVEMENT_SPEED, speed); // Fast speed
+                CompatUtils.setBaseValue(horse, CompatUtils.JUMP_STRENGTH, jump); // High jump
                 horse.setMaxHealth(health);
                 horse.setHealth(health);
 

@@ -7,6 +7,7 @@ import io.github.thebusybiscuit.slimefun4.api.recipes.RecipeType;
 import me.figgnus.aeterum.Aeterum;
 import me.figgnus.aeterum.gods.GodsUtils;
 import me.figgnus.aeterum.items.utils.ItemUtils;
+import me.figgnus.aeterum.utils.CompatUtils;
 import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.block.data.Ageable;
@@ -97,7 +98,7 @@ public class GrowthPotionListener extends SlimefunItem implements Listener {
                 double x = center.getX() + radius * Math.cos(radians);
                 double z = center.getZ() + radius * Math.sin(radians);
                 Location particleLocation = new Location(center.getWorld(), x, center.getY(), z);
-                center.getWorld().spawnParticle(Particle.SPELL, particleLocation, 1);
+                center.getWorld().spawnParticle(CompatUtils.EFFECT, particleLocation, 1);
             }
         }
 
@@ -112,7 +113,7 @@ public class GrowthPotionListener extends SlimefunItem implements Listener {
                 block.setBlockData(ageable);
 
                 // Add particle effect
-                block.getWorld().spawnParticle(Particle.VILLAGER_HAPPY, block.getLocation().add(0.5, 0.5, 0.5), 10, 0.3, 0.3, 0.3, 0);
+                block.getWorld().spawnParticle(CompatUtils.HAPPY_VILLAGER, block.getLocation().add(0.5, 0.5, 0.5), 10, 0.3, 0.3, 0.3, 0);
             }
         }
 

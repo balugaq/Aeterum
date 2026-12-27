@@ -2,6 +2,7 @@ package me.figgnus.aeterum.gods.hades;
 
 import me.figgnus.aeterum.Aeterum;
 import me.figgnus.aeterum.gods.GodsUtils;
+import me.figgnus.aeterum.utils.CompatUtils;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -54,7 +55,7 @@ public class ZombieHorseAbilityListener implements Listener {
                         blockUnder.setType(Material.BASALT);
 
                         // Spawn particle effect when converting to basalt
-                        blockUnder.getWorld().spawnParticle(Particle.SMOKE_LARGE, blockUnder.getLocation().add(0.5, 0.5, 0.5), 10, 0.2, 0.2, 0.2, 0.02);
+                        blockUnder.getWorld().spawnParticle(CompatUtils.LARGE_SMOKE, blockUnder.getLocation().add(0.5, 0.5, 0.5), 10, 0.2, 0.2, 0.2, 0.02);
 
                         // Schedule a task to revert ice back to lava after a delay
                         new BukkitRunnable() {

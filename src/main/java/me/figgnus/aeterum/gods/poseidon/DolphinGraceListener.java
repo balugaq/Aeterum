@@ -1,6 +1,7 @@
 package me.figgnus.aeterum.gods.poseidon;
 
 import me.figgnus.aeterum.gods.GodsUtils;
+import me.figgnus.aeterum.utils.CompatUtils;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.command.Command;
@@ -10,8 +11,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerMoveEvent;
-import org.bukkit.potion.PotionEffect;
-import org.bukkit.potion.PotionEffectType;
 
 import java.util.HashSet;
 import java.util.UUID;
@@ -52,7 +51,7 @@ public class DolphinGraceListener implements Listener, CommandExecutor {
         Material blockType = player.getLocation().getBlock().getType();
         if (player.hasPermission(GodsUtils.poseidonPermission) && enabledPlayers.contains(player.getUniqueId())){
             if (blockType == Material.WATER || blockType == Material.BUBBLE_COLUMN){
-                player.addPotionEffect(new PotionEffect(PotionEffectType.DOLPHINS_GRACE, 100, 1, true, true));
+                CompatUtils.addEffect(player, CompatUtils.DOLPHINS_GRACE, 100, 1, true, true);
             }
         }
     }

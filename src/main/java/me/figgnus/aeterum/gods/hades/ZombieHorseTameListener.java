@@ -7,10 +7,10 @@ import io.github.thebusybiscuit.slimefun4.api.recipes.RecipeType;
 import me.figgnus.aeterum.Aeterum;
 import me.figgnus.aeterum.gods.GodsUtils;
 import me.figgnus.aeterum.items.utils.ItemUtils;
+import me.figgnus.aeterum.utils.CompatUtils;
 import org.bukkit.ChatColor;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
-import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Horse;
 import org.bukkit.entity.Player;
@@ -20,8 +20,6 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityTameEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.potion.PotionEffect;
-import org.bukkit.potion.PotionEffectType;
 
 import java.util.Random;
 
@@ -87,10 +85,10 @@ public class ZombieHorseTameListener extends SlimefunItem implements Listener {
                 zombieHorse.setOwner(player);
 
                 // Set horse stats
-                zombieHorse.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED).setBaseValue(speed); // Fast speed
-                zombieHorse.getAttribute(Attribute.HORSE_JUMP_STRENGTH).setBaseValue(jump); // High jump
+                CompatUtils.setBaseValue(zombieHorse, CompatUtils.MOVEMENT_SPEED, speed); // Fast speed
+                CompatUtils.setBaseValue(zombieHorse, CompatUtils.JUMP_STRENGTH, jump); // High jump
 
-                zombieHorse.addPotionEffect(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, -1, 1));
+                CompatUtils.addEffect(zombieHorse, CompatUtils.FIRE_RESISTANCE, -1, 1);
                 zombieHorse.setMaxHealth(health);
                 zombieHorse.setHealth(health);
 
