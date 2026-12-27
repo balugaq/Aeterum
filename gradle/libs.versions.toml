@@ -1,0 +1,23 @@
+# Gradle Version Catalog
+# 依赖集中管理：build.gradle.kts 里用 `libs.xxx` 引用。
+# alias 一律 kebab-case，Kotlin DSL 访问时自动转驼峰（如 `paper-api` → `libs.paper.api`）。
+
+[versions]
+# Core
+spigot-api = "1.20.4-R0.1-SNAPSHOT" # 原 pom: org.spigotmc:spigot-api:1.20.4-R0.1-SNAPSHOT (provided)
+slimefun4 = "2025.1"                 # 原 pom: com.github.Slimefun:Slimefun4:RC-37 (provided) → 升级到鬼斩分支 2025.1
+exotic-garden = "master-SNAPSHOT"   # 原 pom: com.github.TheBusyBiscuit:ExoticGarden:master-SNAPSHOT (provided)
+brewery = "3.1.1"                   # 原 pom: com.github.DieReicheErethons:Brewery:3.1.1 (provided)
+# Plugins
+shadow = "9.6.1"
+run-paper = "3.1.0"
+
+[libraries]
+spigot-api = { module = "org.spigotmc:spigot-api", version.ref = "spigot-api" }
+slimefun4 = { module = "com.github.SlimefunGuguProject:Slimefun4", version.ref = "slimefun4" }
+exotic-garden = { module = "com.github.TheBusyBiscuit:ExoticGarden", version.ref = "exotic-garden" }
+brewery = { module = "com.github.DieReicheErethons:Brewery", version.ref = "brewery" }
+
+[plugins]
+shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
+run-paper = { id = "xyz.jpenilla.run-paper", version.ref = "run-paper" }

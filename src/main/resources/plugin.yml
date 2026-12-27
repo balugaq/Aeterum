@@ -3,7 +3,7 @@ author: figgnus
 description: Slimefun addon for Aeterum Server
 main: me.figgnus.aeterum.Aeterum
 website: https://github.com/Slimefun/Addon-Template
-version: ${project.version}
+version: ${version}
 api-version: '1.20'
 depend: [Slimefun, ExoticGarden, Brewery]
 commands:
