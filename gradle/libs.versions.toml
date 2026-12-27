@@ -4,7 +4,7 @@
 
 [versions]
 # Core
-spigot-api = "1.20.4-R0.1-SNAPSHOT" # 原 pom: org.spigotmc:spigot-api:1.20.4-R0.1-SNAPSHOT (provided)
+spigot-api = "26.4.1-R0.1-SNAPSHOT" # 原 pom: org.spigotmc:spigot-api:1.20.4-R0.1-SNAPSHOT (provided)
 slimefun4 = "2025.1"                 # 原 pom: com.github.Slimefun:Slimefun4:RC-37 (provided) → 升级到鬼斩分支 2025.1
 exotic-garden = "master-SNAPSHOT"   # 原 pom: com.github.TheBusyBiscuit:ExoticGarden:master-SNAPSHOT (provided)
 brewery = "3.1.1"                   # 原 pom: com.github.DieReicheErethons:Brewery:3.1.1 (provided)
