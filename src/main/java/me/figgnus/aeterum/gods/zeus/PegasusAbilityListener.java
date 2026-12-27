@@ -7,7 +7,7 @@ import io.github.thebusybiscuit.slimefun4.api.recipes.RecipeType;
 import me.figgnus.aeterum.Aeterum;
 import me.figgnus.aeterum.gods.GodsUtils;
 import me.figgnus.aeterum.items.utils.ItemUtils;
-import org.bukkit.ChatColor;
+import me.figgnus.aeterum.utils.CompatUtils;
 import org.bukkit.GameMode;
 import org.bukkit.Particle;
 import org.bukkit.entity.Entity;
@@ -20,7 +20,6 @@ import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.metadata.FixedMetadataValue;
 import org.bukkit.potion.PotionEffect;
-import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
 
 public class PegasusAbilityListener extends SlimefunItem implements Listener {
@@ -40,6 +39,10 @@ public class PegasusAbilityListener extends SlimefunItem implements Listener {
                 player.sendMessage(GodsUtils.permissionItemMessage);
                 return;
             }
+            if (!(player.getVehicle() instanceof Horse)) {
+                // 没有骑乘马匹（例如步行时喝下药水），直接忽略，避免强转抛出异常
+                return;
+            }
             Horse horse = (Horse) player.getVehicle();
             String metadataValue = plugin.getEntityMetadata(horse, PegasusTameListener.LEVITATE_KEY);
             if ("true".equals(metadataValue)){
@@ -47,16 +50,16 @@ public class PegasusAbilityListener extends SlimefunItem implements Listener {
                     item.setAmount(item.getAmount() - 1);
                 }
                 // Apply levitation effect to the horse
-                horse.addPotionEffect(new PotionEffect(PotionEffectType.LEVITATION, 180, 1)); // 100 ticks = 5 seconds
-                player.addPotionEffect(new PotionEffect(PotionEffectType.LEVITATION, 180, 1)); // 100 ticks = 5 seconds
-                horse.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 180, 5));
+                CompatUtils.addEffect(horse, CompatUtils.LEVITATION, 180, 1); // 100 ticks = 5 seconds
+                CompatUtils.addEffect(player, CompatUtils.LEVITATION, 180, 1); // 100 ticks = 5 seconds
+                CompatUtils.addEffect(horse, CompatUtils.SPEED, 180, 5);
 
                 // Schedule a task to apply fall damage immunity after Levitation ends
                 new BukkitRunnable() {
                     @Override
                     public void run() {
                         // Check if the horse and player still have the levitation effect
-                        if (!horse.hasPotionEffect(PotionEffectType.LEVITATION)) {
+                        if (!CompatUtils.hasEffect(horse, CompatUtils.LEVITATION)) {
                             // Apply fall damage immunity to the horse and player
                             horse.setMetadata("fallDamageImmune", new FixedMetadataValue(plugin, true));
                             player.setMetadata("fallDamageImmune", new FixedMetadataValue(plugin, true));
@@ -76,7 +79,7 @@ public class PegasusAbilityListener extends SlimefunItem implements Listener {
                 new BukkitRunnable() {
                     @Override
                     public void run() {
-                        if (!horse.hasPotionEffect(PotionEffectType.LEVITATION)) {
+                        if (!CompatUtils.hasEffect(horse, CompatUtils.LEVITATION)) {
                             this.cancel(); // Cancel the task if the horse is no longer levitating
                             return;
                         }
@@ -98,7 +101,7 @@ public class PegasusAbilityListener extends SlimefunItem implements Listener {
     }
     private long getRemainingLevitationDuration(Player player) {
         for (PotionEffect effect : player.getActivePotionEffects()) {
-            if (effect.getType().equals(PotionEffectType.LEVITATION)) {
+            if (effect.getType().equals(CompatUtils.LEVITATION)) {
                 return effect.getDuration();
             }
         }

@@ -7,15 +7,13 @@ import io.github.thebusybiscuit.slimefun4.api.recipes.RecipeType;
 import me.figgnus.aeterum.Aeterum;
 import me.figgnus.aeterum.gods.GodsUtils;
 import me.figgnus.aeterum.items.utils.ItemUtils;
+import me.figgnus.aeterum.utils.CompatUtils;
 import org.bukkit.Location;
-import org.bukkit.Particle;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.potion.PotionEffect;
-import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
 
 
@@ -60,10 +58,10 @@ public class PartyAtmosphereListener extends SlimefunItem implements Listener {
             }
             for (Player nearbyPlayer : player.getWorld().getPlayers()) {
                 if (nearbyPlayer.getLocation().distance(player.getLocation()) <= radius) {
-                    nearbyPlayer.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 100, 1));
-                    nearbyPlayer.addPotionEffect(new PotionEffect(PotionEffectType.SATURATION, 100, 1));
-                    nearbyPlayer.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 100, 1));
-                    nearbyPlayer.getWorld().spawnParticle(Particle.VILLAGER_HAPPY, nearbyPlayer.getLocation(), 30, 0.5, 0.5, 0.5, 0);
+                    CompatUtils.addEffect(nearbyPlayer, CompatUtils.REGENERATION, 100, 1);
+                    CompatUtils.addEffect(nearbyPlayer, CompatUtils.SATURATION, 100, 1);
+                    CompatUtils.addEffect(nearbyPlayer, CompatUtils.SPEED, 100, 1);
+                    nearbyPlayer.getWorld().spawnParticle(CompatUtils.HAPPY_VILLAGER, nearbyPlayer.getLocation(), 30, 0.5, 0.5, 0.5, 0);
                 }
             }
             spawnParticles(player.getLocation());
@@ -76,7 +74,7 @@ public class PartyAtmosphereListener extends SlimefunItem implements Listener {
                 double x = center.getX() + radius * Math.cos(radians);
                 double z = center.getZ() + radius * Math.sin(radians);
                 Location particleLocation = new Location(center.getWorld(), x, center.getY(), z);
-                center.getWorld().spawnParticle(Particle.SPELL, particleLocation, 1);
+                center.getWorld().spawnParticle(CompatUtils.EFFECT, particleLocation, 1);
             }
         }
     }

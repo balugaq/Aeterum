@@ -7,6 +7,7 @@ import io.github.thebusybiscuit.slimefun4.api.recipes.RecipeType;
 import me.figgnus.aeterum.Aeterum;
 import me.figgnus.aeterum.gods.GodsUtils;
 import me.figgnus.aeterum.items.utils.ItemUtils;
+import me.figgnus.aeterum.utils.CompatUtils;
 import org.bukkit.GameMode;
 import org.bukkit.Particle;
 import org.bukkit.entity.Horse;
@@ -15,8 +16,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.potion.PotionEffect;
-import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
 
 public class SpeedHorseAbilityListener extends SlimefunItem implements Listener {
@@ -37,19 +36,23 @@ public class SpeedHorseAbilityListener extends SlimefunItem implements Listener 
                 player.sendMessage(GodsUtils.permissionItemMessage);
                 return;
             }
+            if (!(player.getVehicle() instanceof Horse)) {
+                // 没有骑乘马匹（例如步行时喝下药水），直接忽略，避免强转抛出异常
+                return;
+            }
             Horse horse = (Horse) player.getVehicle();
             String metadataValue = plugin.getEntityMetadata(horse, SpeedHorseTameListener.SPEED_KEY);
             if ("true".equals(metadataValue)){
                 if (player.getGameMode() == GameMode.SURVIVAL){
                     item.setAmount(item.getAmount() - 1);
                 }
-                // Apply levitation effect to the horse
-                horse.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 200, 3)); // 100 ticks = 5 seconds
-                player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 200, 3)); // 100 ticks = 5 seconds
+                // Apply speed effect to the horse
+                CompatUtils.addEffect(horse, CompatUtils.SPEED, 200, 3); // 100 ticks = 5 seconds
+                CompatUtils.addEffect(player, CompatUtils.SPEED, 200, 3); // 100 ticks = 5 seconds
                 new BukkitRunnable() {
                     @Override
                     public void run() {
-                        if (!horse.hasPotionEffect(PotionEffectType.SPEED)) {
+                        if (!CompatUtils.hasEffect(horse, CompatUtils.SPEED)) {
                             this.cancel(); // Cancel the task if the horse no longer has the speed effect
                             return;
                         }

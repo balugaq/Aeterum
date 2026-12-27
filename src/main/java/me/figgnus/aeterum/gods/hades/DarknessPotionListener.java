@@ -7,6 +7,7 @@ import io.github.thebusybiscuit.slimefun4.api.recipes.RecipeType;
 import me.figgnus.aeterum.Aeterum;
 import me.figgnus.aeterum.gods.GodsUtils;
 import me.figgnus.aeterum.items.utils.ItemUtils;
+import me.figgnus.aeterum.utils.CompatUtils;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.entity.Player;
@@ -14,8 +15,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.potion.PotionEffect;
-import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
 
 public class DarknessPotionListener extends SlimefunItem implements Listener {
@@ -62,8 +61,8 @@ public class DarknessPotionListener extends SlimefunItem implements Listener {
                     continue; // Skip the player who drank the potion
                 }
                 if (nearbyPlayer.getLocation().distance(player.getLocation()) <= radius) {
-                    nearbyPlayer.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, 40, 1));
-                    nearbyPlayer.addPotionEffect(new PotionEffect(PotionEffectType.WEAKNESS, 40, 0));
+                    CompatUtils.addEffect(nearbyPlayer, CompatUtils.BLINDNESS, 40, 1);
+                    CompatUtils.addEffect(nearbyPlayer, CompatUtils.WEAKNESS, 40, 0);
                     nearbyPlayer.getWorld().spawnParticle(Particle.DAMAGE_INDICATOR, nearbyPlayer.getLocation(), 30, 0.5, 0.5, 0.5, 0);
                 }
             }
@@ -77,7 +76,7 @@ public class DarknessPotionListener extends SlimefunItem implements Listener {
                 double x = center.getX() + radius * Math.cos(radians);
                 double z = center.getZ() + radius * Math.sin(radians);
                 Location particleLocation = new Location(center.getWorld(), x, center.getY(), z);
-                center.getWorld().spawnParticle(Particle.SPELL_WITCH, particleLocation, 1);
+                center.getWorld().spawnParticle(CompatUtils.WITCH, particleLocation, 1);
             }
         }
     }

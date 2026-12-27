@@ -7,14 +7,13 @@ import io.github.thebusybiscuit.slimefun4.api.recipes.RecipeType;
 import me.figgnus.aeterum.Aeterum;
 import me.figgnus.aeterum.gods.GodsUtils;
 import me.figgnus.aeterum.items.utils.ItemUtils;
+import me.figgnus.aeterum.utils.CompatUtils;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.potion.PotionEffect;
-import org.bukkit.potion.PotionEffectType;
 
 import java.util.HashMap;
 import java.util.UUID;
@@ -45,7 +44,7 @@ public class SpeedBootsListener extends SlimefunItem implements Listener {
                 }
                 return;
             }
-            player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 100, 2, false));
+            CompatUtils.addEffect(player, CompatUtils.SPEED, 100, 2, false);
         }
     }
 }

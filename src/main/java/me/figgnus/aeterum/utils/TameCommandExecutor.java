@@ -11,16 +11,12 @@ import me.figgnus.aeterum.gods.zeus.PegasusTameListener;
 import org.bukkit.ChatColor;
 import org.bukkit.Color;
 import org.bukkit.Material;
-import org.bukkit.attribute.Attribute;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.*;
-import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.PotionMeta;
-import org.bukkit.potion.PotionEffect;
-import org.bukkit.potion.PotionEffectType;
 
 import java.util.Random;
 
@@ -82,7 +78,7 @@ public class TameCommandExecutor implements CommandExecutor {
         PotionMeta meta = (PotionMeta) item.getItemMeta();
         meta.setColor(Color.GRAY);
         meta.setDisplayName("Name");
-        meta.addItemFlags(ItemFlag.HIDE_POTION_EFFECTS);
+        meta.addItemFlags(CompatUtils.HIDE_POTION_EFFECTS);
         item.setItemMeta(meta);
 
         player.getInventory().addItem(item);
@@ -104,8 +100,8 @@ public class TameCommandExecutor implements CommandExecutor {
                 horse.setColor(color);
             }
 
-            horse.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED).setBaseValue(speed);
-            horse.getAttribute(Attribute.HORSE_JUMP_STRENGTH).setBaseValue(jump);
+            CompatUtils.setBaseValue(horse, CompatUtils.MOVEMENT_SPEED, speed);
+            CompatUtils.setBaseValue(horse, CompatUtils.JUMP_STRENGTH, jump);
             horse.setMaxHealth(health);
             horse.setHealth(health);
 
@@ -120,9 +116,9 @@ public class TameCommandExecutor implements CommandExecutor {
             double jump = random.nextDouble(0.9, 1.1);
             int health = random.nextInt(25, 30);
 
-            horse.getAttribute(Attribute.GENERIC_MOVEMENT_SPEED).setBaseValue(speed);
-            horse.getAttribute(Attribute.HORSE_JUMP_STRENGTH).setBaseValue(jump);
-            horse.addPotionEffect(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, -1, 1));
+            CompatUtils.setBaseValue(horse, CompatUtils.MOVEMENT_SPEED, speed);
+            CompatUtils.setBaseValue(horse, CompatUtils.JUMP_STRENGTH, jump);
+            CompatUtils.addEffect(horse, CompatUtils.FIRE_RESISTANCE, -1, 1);
             horse.setMaxHealth(health);
             horse.setHealth(health);
 

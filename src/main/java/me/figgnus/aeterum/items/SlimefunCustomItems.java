@@ -9,12 +9,12 @@ import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.potion.PotionType;
 
 import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItem;
 import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItemStack;
 import io.github.thebusybiscuit.slimefun4.implementation.SlimefunItems;
 import me.figgnus.aeterum.items.utils.ItemUtils;
+import me.figgnus.aeterum.utils.CompatUtils;
 
 public class SlimefunCustomItems {
 
@@ -82,17 +82,17 @@ public class SlimefunCustomItems {
             null, new ItemStack(Material.FIREWORK_ROCKET), null,
     };
     public static final ItemStack[] SPEED_BOOTS_RECIPE = {
-            null, ItemUtils.createPotion(PotionType.SPEED), null,
-            ItemUtils.createPotion(PotionType.SPEED), new ItemStack(Material.IRON_BOOTS), ItemUtils.createPotion(PotionType.SPEED),
+            null, ItemUtils.createPotion(CompatUtils.POTION_SWIFTNESS), null,
+            ItemUtils.createPotion(CompatUtils.POTION_SWIFTNESS), new ItemStack(Material.IRON_BOOTS), ItemUtils.createPotion(CompatUtils.POTION_SWIFTNESS),
             null, null, null,
     };
     public static final ItemStack[] SPEED_HORSE_TAME_RECIPE = {
-            null, ItemUtils.createPotion(PotionType.SPEED), null,
-            ItemUtils.createPotion(PotionType.SPEED), new ItemStack(Material.APPLE), ItemUtils.createPotion(PotionType.SPEED),
-            null, ItemUtils.createPotion(PotionType.SPEED), null,
+            null, ItemUtils.createPotion(CompatUtils.POTION_SWIFTNESS), null,
+            ItemUtils.createPotion(CompatUtils.POTION_SWIFTNESS), new ItemStack(Material.APPLE), ItemUtils.createPotion(CompatUtils.POTION_SWIFTNESS),
+            null, ItemUtils.createPotion(CompatUtils.POTION_SWIFTNESS), null,
     };
     public static final ItemStack[] HORSE_SPEED_POTION_RECIPE = {
-            ItemUtils.createPotion(PotionType.SPEED), new ItemStack(Material.APPLE), null,
+            ItemUtils.createPotion(CompatUtils.POTION_SWIFTNESS), new ItemStack(Material.APPLE), null,
             null, null, null,
             null, null, null,
     };
@@ -102,9 +102,9 @@ public class SlimefunCustomItems {
             null, SlimefunItems.SALT, null,
     };
     public static final ItemStack[] PEGASUS_TAME_RECIPE = {
-            null, ItemUtils.createPotion(PotionType.SLOW_FALLING), null,
-            ItemUtils.createPotion(PotionType.SLOW_FALLING), new ItemStack(Material.APPLE), ItemUtils.createPotion(PotionType.SLOW_FALLING),
-            null, ItemUtils.createPotion(PotionType.SLOW_FALLING), null,
+            null, ItemUtils.createPotion(CompatUtils.POTION_SLOW_FALLING), null,
+            ItemUtils.createPotion(CompatUtils.POTION_SLOW_FALLING), new ItemStack(Material.APPLE), ItemUtils.createPotion(CompatUtils.POTION_SLOW_FALLING),
+            null, ItemUtils.createPotion(CompatUtils.POTION_SLOW_FALLING), null,
     };
     public static final ItemStack[] BREEDING_ITEM_RECIPE = {
             null, new ItemStack(Material.CARROT), null,
@@ -112,7 +112,7 @@ public class SlimefunCustomItems {
             null, new ItemStack(Material.POTATO), null,
     };
     public static final ItemStack[] HORSE_LEVITATE_POTION_RECIPE = {
-            ItemUtils.createPotion(PotionType.SLOW_FALLING), new ItemStack(Material.APPLE), null,
+            ItemUtils.createPotion(CompatUtils.POTION_SLOW_FALLING), new ItemStack(Material.APPLE), null,
             null, null, null,
             null, null, null,
     };
@@ -188,13 +188,13 @@ public class SlimefunCustomItems {
     List<Map.Entry<Enchantment, Integer>> waterBreathingCrownEnchantments = new ArrayList<>();
 
     public SlimefunCustomItems() {
-        betterTridentEnchantments.add(new AbstractMap.SimpleEntry<>(Enchantment.RIPTIDE, 5));
-        betterTridentEnchantments.add(new AbstractMap.SimpleEntry<>(Enchantment.IMPALING, 7));
-        betterTridentEnchantments.add(new AbstractMap.SimpleEntry<>(Enchantment.DURABILITY, 3));
-        betterTridentEnchantments.add(new AbstractMap.SimpleEntry<>(Enchantment.MENDING, 1));
+        betterTridentEnchantments.add(new AbstractMap.SimpleEntry<>(CompatUtils.RIPTIDE, 5));
+        betterTridentEnchantments.add(new AbstractMap.SimpleEntry<>(CompatUtils.IMPALING, 7));
+        betterTridentEnchantments.add(new AbstractMap.SimpleEntry<>(CompatUtils.UNBREAKING, 3));
+        betterTridentEnchantments.add(new AbstractMap.SimpleEntry<>(CompatUtils.MENDING, 1));
 
-        waterBreathingCrownEnchantments.add(new AbstractMap.SimpleEntry<>(Enchantment.WATER_WORKER, 1));
-        waterBreathingCrownEnchantments.add(new AbstractMap.SimpleEntry<>(Enchantment.OXYGEN, 5));
+        waterBreathingCrownEnchantments.add(new AbstractMap.SimpleEntry<>(CompatUtils.AQUA_AFFINITY, 1));
+        waterBreathingCrownEnchantments.add(new AbstractMap.SimpleEntry<>(CompatUtils.RESPIRATION, 5));
 
         ItemUtils.configureMeta(GROWTH_POTION, Color.fromRGB(63,206,130), null);
         ItemUtils.configureMeta(HORSE_SPEED_POTION, Color.fromRGB(193,193,193), null);

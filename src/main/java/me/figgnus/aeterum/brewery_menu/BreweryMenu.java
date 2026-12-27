@@ -7,10 +7,10 @@ import io.github.thebusybiscuit.slimefun4.api.recipes.RecipeType;
 import io.github.thebusybiscuit.slimefun4.api.researches.Research;
 import io.github.thebusybiscuit.slimefun4.libraries.dough.items.CustomItemStack;
 import me.figgnus.aeterum.Aeterum;
+import me.figgnus.aeterum.utils.CompatUtils;
 import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
-import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.PotionMeta;
@@ -186,7 +186,7 @@ public class BreweryMenu {
         PotionMeta potionMeta = (PotionMeta) item.getItemMeta();
         assert potionMeta != null;
         potionMeta.setColor(color);
-        potionMeta.addItemFlags(ItemFlag.HIDE_POTION_EFFECTS);
+        potionMeta.addItemFlags(CompatUtils.HIDE_POTION_EFFECTS);
         item.setItemMeta(potionMeta);
     }
 

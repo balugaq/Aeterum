@@ -7,6 +7,7 @@ import io.github.thebusybiscuit.slimefun4.api.recipes.RecipeType;
 import me.figgnus.aeterum.Aeterum;
 import me.figgnus.aeterum.gods.GodsUtils;
 import me.figgnus.aeterum.items.utils.ItemUtils;
+import me.figgnus.aeterum.utils.CompatUtils;
 import org.bukkit.FireworkEffect;
 import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
@@ -52,7 +53,7 @@ public class FireworkBallListener extends SlimefunItem implements Listener {
                     hitLocation.setY(hitLocation.getY() + 1);
                     // Spawn and launch fireworks upwards
                     for (int i = 0; i < 5; i++) {
-                        Firework firework = (Firework) hitLocation.getWorld().spawnEntity(hitLocation, EntityType.FIREWORK);
+                        Firework firework = (Firework) hitLocation.getWorld().spawnEntity(hitLocation, CompatUtils.FIREWORK_ROCKET);
                         FireworkMeta fireworkMeta = firework.getFireworkMeta();
                         fireworkMeta.addEffect(FireworkEffect.builder().withColor(org.bukkit.Color.RED, org.bukkit.Color.GREEN, org.bukkit.Color.BLUE).flicker(true).build());
                         fireworkMeta.setPower(2); // Set the power of the firework (1 is a good default)

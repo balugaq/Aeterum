@@ -7,6 +7,7 @@ import io.github.thebusybiscuit.slimefun4.api.recipes.RecipeType;
 import me.figgnus.aeterum.Aeterum;
 import me.figgnus.aeterum.gods.GodsUtils;
 import me.figgnus.aeterum.items.utils.ItemUtils;
+import me.figgnus.aeterum.utils.CompatUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.EnderPearl;
 import org.bukkit.entity.Player;
@@ -16,8 +17,6 @@ import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.ProjectileHitEvent;
 import org.bukkit.event.entity.ProjectileLaunchEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.potion.PotionEffect;
-import org.bukkit.potion.PotionEffectType;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -46,8 +45,8 @@ public class DarkPearlListener extends SlimefunItem implements Listener {
                         player.sendMessage(GodsUtils.permissionItemMessage);
                         return;
                     }
-                    player.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 160, 1));
-                    player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 160, 0));
+                    CompatUtils.addEffect(player, CompatUtils.INVISIBILITY, 160, 1);
+                    CompatUtils.addEffect(player, CompatUtils.SPEED, 160, 0);
                     addTemporaryInvulnerability(player);
                 }
             }

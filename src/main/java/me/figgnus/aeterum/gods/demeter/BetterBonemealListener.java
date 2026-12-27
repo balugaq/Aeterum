@@ -7,6 +7,7 @@ import io.github.thebusybiscuit.slimefun4.api.recipes.RecipeType;
 import me.figgnus.aeterum.Aeterum;
 import me.figgnus.aeterum.gods.GodsUtils;
 import me.figgnus.aeterum.items.utils.ItemUtils;
+import me.figgnus.aeterum.utils.CompatUtils;
 import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
@@ -66,7 +67,7 @@ public class BetterBonemealListener extends SlimefunItem implements Listener {
         }
     }
     private void spawnGrowthParticle(Location location) {
-        location.getWorld().spawnParticle(Particle.VILLAGER_HAPPY, location, 30, 0.5, 0.5, 0.5, 0);
+        location.getWorld().spawnParticle(CompatUtils.HAPPY_VILLAGER, location, 30, 0.5, 0.5, 0.5, 0);
     }
     private void playSound(Location location){
         location.getWorld().playSound(location, Sound.BLOCK_COMPOSTER_FILL, 1.0F, 1.0F);

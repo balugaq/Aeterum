@@ -13,10 +13,9 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerMoveEvent;
-import org.bukkit.potion.PotionEffect;
-import org.bukkit.potion.PotionEffectType;
 
 import me.figgnus.aeterum.gods.GodsUtils;
+import me.figgnus.aeterum.utils.CompatUtils;
 
 public class NightVisionListener implements Listener, CommandExecutor {
     public HashSet<UUID> enabledPlayers = new HashSet<>();
@@ -27,9 +26,9 @@ public class NightVisionListener implements Listener, CommandExecutor {
 
         if (player.hasPermission(GodsUtils.hadesPermission) && enabledPlayers.contains(player.getUniqueId())){
             if (isUnderground(player) && isLowLightLevel(block)) {
-                player.addPotionEffect(new PotionEffect(PotionEffectType.NIGHT_VISION, 400, 1, true, false));
+                CompatUtils.addEffect(player, CompatUtils.NIGHT_VISION, 400, 1, true, false);
             }else {
-                player.removePotionEffect(PotionEffectType.NIGHT_VISION);
+                CompatUtils.removeEffect(player, CompatUtils.NIGHT_VISION);
             }
         }
     }
