@@ -14,6 +14,7 @@ import org.bukkit.potion.PotionEffectType;
 import org.bukkit.potion.PotionType;
 
 import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 
 /**
  * 版本兼容工具：属性、药水效果、药水类型与附魔在运行时通过 {@link Registry} 按 key 解析；
@@ -56,8 +57,8 @@ public final class CompatUtils {
     public static final PotionEffectType HASTE = effect("haste");
 
     // 药水类型：PotionType.SPEED 在 1.20.5+ 已更名为 SWIFTNESS，key 一直为 swiftness
-    public static final PotionType POTION_SWIFTNESS = potionType("swiftness");
-    public static final PotionType POTION_SLOW_FALLING = potionType("slow_falling");
+    public static final PotionType POTION_SWIFTNESS = potionType("swiftness", "SPEED");
+    public static final PotionType POTION_SLOW_FALLING = potionType("slow_falling", "SLOW_FALLING");
 
     // 附魔：1.21+ 移除了 DURABILITY / WATER_WORKER / OXYGEN，key 在原版注册表中一直未变
     public static final Enchantment UNBREAKING = enchantment("unbreaking");
@@ -92,11 +93,33 @@ public final class CompatUtils {
     }
 
     private static PotionEffectType effect(String key) {
-        return Registry.EFFECT.get(NamespacedKey.minecraft(key));
+        NamespacedKey namespacedKey = NamespacedKey.minecraft(key);
+        // Registry.EFFECT 是 1.20.4 才有的字段，1.20.2 及更早只能用静态查找方法
+        PotionEffectType type = PotionEffectType.getByKey(namespacedKey);
+        if (type == null) {
+            type = PotionEffectType.getByName(key);
+        }
+        return type;
     }
 
-    private static PotionType potionType(String key) {
-        return Registry.POTION.get(NamespacedKey.minecraft(key));
+    @SuppressWarnings("unchecked")
+    private static PotionType potionType(String key, String legacyEnumName) {
+        try {
+            Field field = Registry.class.getField("POTION");
+            Registry<PotionType> registry = (Registry<PotionType>) field.get(null);
+            PotionType type = registry.get(NamespacedKey.minecraft(key));
+            if (type != null) {
+                return type;
+            }
+        } catch (ReflectiveOperationException ignored) {
+            // 1.20.2 及更早没有 Registry.POTION，PotionType 还是枚举
+        }
+        try {
+            Method valueOf = PotionType.class.getMethod("valueOf", String.class);
+            return (PotionType) valueOf.invoke(null, legacyEnumName);
+        } catch (ReflectiveOperationException ignored) {
+            return null;
+        }
     }
 
     private static Enchantment enchantment(String key) {
