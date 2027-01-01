@@ -1,5 +1,6 @@
 package me.figgnus.aeterum.utils;
 
+import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
 import org.bukkit.Registry;
@@ -79,6 +80,9 @@ public final class CompatUtils {
 
     // 实体类型：1.20.5+ 移除了 EntityType.FIREWORK（更名为 FIREWORK_ROCKET）
     public static final EntityType FIREWORK_ROCKET = staticConstant(EntityType.class, "FIREWORK_ROCKET", "FIREWORK");
+
+    // 材质：1.20.3 把 GRASS 改名为 SHORT_GRASS，旧版本回退到 GRASS
+    public static final Material SHORT_GRASS = staticConstant(Material.class, "SHORT_GRASS", "GRASS");
 
     private CompatUtils() {
     }
