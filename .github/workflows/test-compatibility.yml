@@ -92,6 +92,13 @@ jobs:
           curl -L -o server/plugins/GuizhanLibPlugin.jar \
             "https://resources.guizhanss.com/api/v1/projects/GuizhanLibPlugin/versions/build-61/download"
 
+          # Aeterum 的 plugin.yml 里 depend: [Slimefun, ExoticGarden, Brewery]，缺一个都会被 Bukkit 拒载
+          curl -L -o server/plugins/ExoticGarden.jar \
+            "https://resources.guizhanss.com/api/v1/projects/ExoticGarden/versions/build-master-19/download"
+
+          curl -L -o server/plugins/Brewery.jar \
+            "https://jitpack.io/com/github/DieReicheErethons/Brewery/3.1.1/Brewery-3.1.1.jar"
+
       - name: Run Paper server and load plugin
         id: run-server
         run: |
