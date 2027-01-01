@@ -106,9 +106,9 @@ public class BreweryMenu {
         ItemStack[] houbova_vodka_recipe = {createRecipeItem("Potato", 14, Material.POTATO), createRecipeItem("Red Mushroom", 3, Material.RED_MUSHROOM), createRecipeItem("Brown Mushroom", 3, Material.BROWN_MUSHROOM), null, null, null, null, createClock(18), createBrewingStand(5)};
         ItemStack[] gin_recipe = {createRecipeItem("Wheat", 9, Material.WHEAT), createRecipeItem("Blue Orchids", 6, Material.BLUE_ORCHID), createRecipeItem("Apple",1, Material.APPLE), null, null, null, null, createClock(6), createBrewingStand(2)};
         ItemStack[] tequila_recipe = {createRecipeItem("Cactus", 8, Material.CACTUS), null, null, null, null, null, createBarrel("Birch", 12), createClock(15), createBrewingStand(2)};
-        ItemStack[] absinth_recipe = {createRecipeItem("Short Grass", 15, Material.SHORT_GRASS), null, null, null, null, null, null, createClock(3), createBrewingStand(6)};
-        ItemStack[] zeleny_absinth_recipe = {createRecipeItem("Short Grass", 17, Material.SHORT_GRASS), createRecipeItem("Poisonous Potato", 2, Material.POISONOUS_POTATO), null, null, null, null, null, createClock(5), createBrewingStand(6)};
-        ItemStack[] bramborova_polevka_recipe = {createRecipeItem("Potato", 5, Material.POTATO), createRecipeItem("Short Grass", 3, Material.SHORT_GRASS), null, null, null, null, null, createClock(3), null};
+        ItemStack[] absinth_recipe = {createRecipeItem("Short Grass", 15, CompatUtils.SHORT_GRASS), null, null, null, null, null, null, createClock(3), createBrewingStand(6)};
+        ItemStack[] zeleny_absinth_recipe = {createRecipeItem("Short Grass", 17, CompatUtils.SHORT_GRASS), createRecipeItem("Poisonous Potato", 2, Material.POISONOUS_POTATO), null, null, null, null, null, createClock(5), createBrewingStand(6)};
+        ItemStack[] bramborova_polevka_recipe = {createRecipeItem("Potato", 5, Material.POTATO), createRecipeItem("Short Grass", 3, CompatUtils.SHORT_GRASS), null, null, null, null, null, createClock(3), null};
         ItemStack[] kava_recipe = {createRecipeItem("Cocoa Bean", 12, Material.COCOA_BEANS), createRecipeItem("Milk Bucket", 2, Material.MILK_BUCKET), null, null, null, null, null, createClock(2), null};
         ItemStack[] vajecnak_recipe = {createRecipeItem("Egg", 5, Material.EGG), createRecipeItem("Sugar", 2, Material.SUGAR), createRecipeItem("Milk Bucket", 1, Material.MILK_BUCKET), null, null, null, createBarrel("Jakýkoliv Sud",3), createClock(2), null};
 
