@@ -10,7 +10,7 @@ exotic-garden = "master-SNAPSHOT"   # 原 pom: com.github.TheBusyBiscuit:ExoticG
 brewery = "3.1.1"                   # 原 pom: com.github.DieReicheErethons:Brewery:3.1.1 (provided)
 # Plugins
 shadow = "9.6.1"
-run-paper = "3.1.0"
+run-paper = "3.2.0"
 
 [libraries]
 spigot-api = { module = "org.spigotmc:spigot-api", version.ref = "spigot-api" }
